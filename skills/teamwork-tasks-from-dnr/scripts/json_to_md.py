@@ -74,10 +74,10 @@ def render(plan: dict) -> str:
         lines.append("")
         lines.append(f"## TASK LIST {i}: {tl.get('name', '')}")
         lines.append("")
-        lines.append("### Pôvodné znenie DNR")
+        lines.append("### Popis zoznamu úloh")
         lines.append("")
-        description_with_summary = append_summary_to_description(tl, language=language)
-        for paragraph in description_with_summary.strip().split("\n"):
+        description_text = append_summary_to_description(tl, language=language)
+        for paragraph in description_text.strip().split("\n"):
             lines.append("> " + paragraph if paragraph else ">")
         lines.append("")
 

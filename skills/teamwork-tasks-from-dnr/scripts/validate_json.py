@@ -4,7 +4,7 @@ validate_json — minimal JSON-schema validator for the Teamwork tasks plan.
 
 Implements a subset of JSON Schema Draft-07 that covers the constructs used
 in `prompts/json_schema.json`: type, required, properties, items, enum,
-minItems, minLength, minimum, maximum. Avoids the `jsonschema` PyPI dependency
+minItems, minLength, maxLength, minimum, maximum. Avoids the `jsonschema` PyPI dependency
 to stay stdlib-only.
 """
 from __future__ import annotations
@@ -90,11 +90,15 @@ def _validate_node(instance, schema, path: list) -> None:
             for i, item in enumerate(instance):
                 _validate_node(item, schema["items"], path + [i])
 
-    # String: minLength.
+    # String: minLength / maxLength.
     if isinstance(instance, str):
         if "minLength" in schema and len(instance) < schema["minLength"]:
             raise ValidationError(
                 f"string length {len(instance)} below minimum {schema['minLength']}", path)
+
+        if "maxLength" in schema and len(instance) > schema["maxLength"]:
+            raise ValidationError(
+                f"string length {len(instance)} above maximum {schema['maxLength']}", path)
 
     # Numeric: minimum / maximum.
     if isinstance(instance, (int, float)) and not isinstance(instance, bool):

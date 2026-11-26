@@ -4,6 +4,19 @@ All notable changes to the `teamwork-tasks-from-dnr` plugin are documented in
 this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] — 2026-11-26
+
+### Changed
+- **Tasklist descriptions are now a short summary.** A few sentences or a handful
+  of `•` bullets, plain text, no `** Heading **` markers (Teamwork tasklist
+  descriptions do not render Markdown). No verbatim DNR copy, no decision/order
+  sections. Limit 4000 characters, enforced by `json_schema.json` (`maxLength`)
+  and `validate_json.py`.
+- **Removed the appended "Sumár akceptačných kritérií" block.** Acceptance
+  criteria live in the tasks; `description_summary.py` now passes the
+  description through unchanged. The Markdown report heading "Pôvodné znenie DNR"
+  became "Popis zoznamu úloh". Task descriptions are unchanged.
+
 ## [1.8.0] — 2026-10-16
 
 ### Changed

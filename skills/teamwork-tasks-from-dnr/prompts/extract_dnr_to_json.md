@@ -44,45 +44,33 @@ back to a sequential `1`, `2`, … prefix in document order. Set
 
 ### 2. Tasklist `description`
 
-The full verbatim DNR text from that extension section, including:
-- Business purpose (Biznisový účel)
-- Decisions table (Zásadné rozhodnutia)
-- Use case scenarios (Scenáre použitia)
-- Any side-note boxes (Edge-case, Dospresnenie, …)
+A **short summary** of what the tasklist is about: a few sentences or a handful
+of `•` bullets (the business purpose and the one or two things that matter most).
+It is deliberately not detailed.
 
-**Never copy the "Odhad pracnosti" sub-section into the description.** It is the
-only part of the section that is a number the team revises. The man-days go into
-`md_estimate` and the minutes into each task's `estimated_minutes`, which Teamwork
-imports as the ESTIMATED TIME field — that field is the single home of the
-estimate. A number repeated in prose stops matching the field the first time
-anyone re-scopes the work, and nobody notices because both look authoritative.
+- Plain text only. **No `** Heading **` strong markers** — Teamwork tasklist
+  descriptions do not render Markdown. `•` bullets are allowed.
+- **No verbatim copy of the DNR section**, no decisions table, no use-case
+  scenarios, no per-task acceptance-criteria list, no order/dependency sections.
+  Acceptance criteria live in the tasks (`acceptance_criteria[]`), not here.
+- Hard limit **4000 characters** (Teamwork limit; the schema enforces it). A
+  good summary is far shorter — usually under 500.
+- **Never mention the "Odhad pracnosti" estimate.** The man-days go into
+  `md_estimate` and the minutes into each task's `estimated_minutes`, which
+  Teamwork imports as the ESTIMATED TIME field — the single home of the
+  estimate. A number repeated in prose stops matching the field the first time
+  anyone re-scopes the work.
+- Write it in the detected language; do not translate.
 
-Format as plain text with light structure:
+Example:
 ```
-ROZŠÍRENIE Č. N — <NAME> (DNR sekcia X.Y)
-
-** X.Y.1 Biznisový účel **
-<paragraph>
-
-** X.Y.2 Zásadné rozhodnutia **
-• <key>: <value>
-• <key>: <value>
-...
+Ročný zálohový predpis nahradí 12 mesačných faktúr jedným PDF dokumentom.
+• Admin ho pripraví v detaile zmluvy a odošle nájomcovi e-mailom.
+• Platí aj hromadne pre všetky aktívne zmluvy roka.
 ```
 
-Use `**` (Markdown bold) for sub-headings and `•` for bullets. Always wrap the
-sub-heading text in `**` with a single space on each side (e.g. `** 4.1.1
-Biznisový účel **`). Do NOT use `==` — older versions of this skill used
-heredoc-style `==` headings but they don't render in Teamwork. Preserve
-original wording — do not paraphrase. Do not translate.
-
-**Note on summary acceptance criteria:** the build step (`json_to_md.py` /
-`json_to_xlsx.py`) automatically appends a `** Sumár akceptačných kritérií **`
-section to every tasklist description. It picks one representative acceptance
-criterion from each High/Medium priority task in that tasklist, prefixed with
-the task's section number. **You do NOT need to add this section manually** —
-just write clean per-task `acceptance_criteria` arrays and the renderers will
-synthesize the summary. Heading text adapts to the detected language (sk/cs/en).
+The build step no longer appends anything to the description (the former
+"Sumár akceptačných kritérií" block was removed in 1.9.0).
 
 ### 3. Tasklist `section_ref` and `md_estimate`
 
@@ -322,8 +310,8 @@ Any task that **touches an API** (calls it, implements it, tests it) gets:
 existing contract slug the SKILL found (frontend). Do **not** hand-write a
 `### Kontrakt` section in `technical_plan` — the renderer appends it
 automatically from `contract_ref` (file path, version, repo, and a
-`Commit: [DOPLNIŤ po zmergovaní]` line). Same idea as the auto-appended
-"Sumár akceptačných kritérií".
+`Commit: [DOPLNIŤ po zmergovaní]` line). Same idea as the other
+renderer-generated blocks.
 
 #### The "Definovať API kontrakt" task
 

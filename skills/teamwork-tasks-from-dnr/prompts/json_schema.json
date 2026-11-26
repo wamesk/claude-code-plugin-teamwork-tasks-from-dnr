@@ -31,7 +31,7 @@
         "properties": {
           "name": {"type": "string", "minLength": 1},
           "section_ref": {"type": "string"},
-          "description": {"type": "string"},
+          "description": {"type": "string", "maxLength": 4000},
           "md_estimate": {"type": "number", "minimum": 0.0625},
           "tasks": {
             "type": "array",

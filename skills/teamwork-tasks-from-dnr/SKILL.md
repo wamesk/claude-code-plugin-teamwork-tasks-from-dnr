@@ -267,9 +267,12 @@ You (Claude) now perform the extraction:
 1. Read `plain_text` from Step 5.
 2. Apply the rules from `extract_dnr_to_json.md`:
    - Each extension section → one tasklist.
-   - Tasklist description = verbatim DNR text from that section, minus the
-     "Odhad pracnosti" sub-section — the estimate belongs only in `md_estimate`
-     and in the ESTIMATED TIME column, never in a description.
+   - Tasklist description = a short summary of what the tasklist is about
+     (a few sentences or a handful of `•` bullets, plain text, no `** … **`
+     markers, at most 4000 characters). Not the DNR text, no acceptance-criteria
+     list, no decision/order sections — acceptance criteria live in the tasks.
+     The estimate never appears in it (it belongs only in `md_estimate` and in
+     the ESTIMATED TIME column).
    - 6-12 business-friendly tasks per tasklist.
    - Each task: `name`, `priority`, `estimated_minutes`, `goal`, `acceptance_criteria[]`, optional `dependencies[]`, `technical_plan`.
    - **Cross-cutting requirements** (prompt §9a): a task that adds a screen /
